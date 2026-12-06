@@ -774,12 +774,13 @@ const WEB=[
 const webList=WEB.map((_,i)=>i);
 
 /* ---------- Data: video work (YouTube) ---------- */
-const VCAT={ugc:'UGC ad',heads:'Talking head',podcast:'Podcast clip',vlog:'Short vlog',social:'Short-form social',ai:'AI short reel'};
+const VCAT={ugc:'UGC ad',heads:'Talking head',podcast:'Podcast clip',vlog:'Short vlog',social:'Short-form social',ai:'AI short reel',drama:'AI Drama'};
 const VIDEO=[
  ['EunGrnf--ac','UGC Ad 01','ugc'],['rlqBIpldvwc','Talking Head 01','heads'],['ogtM6V-I-Zo','Podcast Clip 01','podcast'],['_r4ryn-SUug','AI Short Reel 01','ai'],
  ['4fDBlDhXdME','UGC Ad 02','ugc'],['d4ijnQFpjDo','Talking Head 02','heads'],['c8rhzrCbzXU','Short Vlog 01','vlog'],['buN8ykqrrxo','Short-Form Social 01','social'],
  ['lHM6VJErUTo','UGC Ad 03','ugc'],['IEBtHm4Sf5Y','Podcast Clip 02','podcast'],['0VfMaLLGWAo','Talking Head 03','heads'],['wMOc-taL85c','Short Vlog 02','vlog'],
  ['t8IMeADS3NE','UGC Ad 04','ugc'],['GSP-BabdJPY','Talking Head 04','heads'],['IfX7Dw9voHk','UGC Ad 05','ugc'],['Tj0G5FCl26g','UGC Ad 06','ugc'],['xS4Jjd2t_3s','UGC Ad 07','ugc'],
+ ['GPaZopc920o','AI Drama','drama'],
 ].map(([id,t,c])=>({id,t,c}));
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const embed=(id,preview)=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`+(preview?`&mute=1&controls=0&loop=1&playlist=${id}&disablekb=1&iv_load_policy=3&cc_load_policy=0`:'');
