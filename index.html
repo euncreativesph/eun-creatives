@@ -237,6 +237,7 @@ p{margin:0}
 .vc:hover{transform:translateY(-4px)}
 .vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),opacity .4s}
 .vc:hover img{transform:scale(1.06)}
+.vc.wide{grid-column:span 2;aspect-ratio:16/9;align-self:start}
 .vc iframe{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:16/9;transform:translateX(-50%);border:0;pointer-events:none;opacity:0;transition:opacity .5s;z-index:1}
 .vc iframe.live{opacity:1}
 .vc .pl{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;z-index:2;transition:transform .3s var(--ease)}
@@ -375,6 +376,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 22px}
 .lb-stage img{max-height:calc(100vh - 170px);max-width:100%;width:auto;object-fit:contain;border-radius:6px;transform:scale(.96);transition:transform .45s var(--ease)}
 .lb.open .lb-stage img{transform:none}
 .lb-stage .vbox{height:calc(100vh - 170px);aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;position:relative;background:#000}
+.lb-stage .vbox.wide{width:min(100%,calc((100vh - 170px)*16/9));height:auto;aspect-ratio:16/9}
 .lb-stage .vbox iframe{position:absolute;top:0;left:50%;height:100%;aspect-ratio:16/9;transform:translateX(-50%);border:0}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(1,14,66,.6);display:grid;place-items:center}
 .lb-nav:hover{background:var(--orange);color:var(--ink);border-color:var(--orange)}
@@ -774,7 +776,7 @@ const WEB=[
 const webList=WEB.map((_,i)=>i);
 
 /* ---------- Data: video work (YouTube) ---------- */
-const VCAT={ugc:'UGC ad',heads:'Talking head',podcast:'Podcast clip',vlog:'Short vlog',social:'Short-form social',ai:'AI short reel',drama:'AI Drama',food:'Food Reels'};
+const VCAT={ugc:'UGC ad',heads:'Talking head',podcast:'Podcast clip',vlog:'Short vlog',social:'Short-form social',ai:'AI short reel',drama:'AI Drama',food:'Food Reels',youtube:'YouTube Video'};
 const VIDEO=[
  ['EunGrnf--ac','UGC Ad 01','ugc'],['rlqBIpldvwc','Talking Head 01','heads'],['ogtM6V-I-Zo','Podcast Clip 01','podcast'],['_r4ryn-SUug','AI Short Reel 01','ai'],
  ['4fDBlDhXdME','UGC Ad 02','ugc'],['d4ijnQFpjDo','Talking Head 02','heads'],['c8rhzrCbzXU','Short Vlog 01','vlog'],['buN8ykqrrxo','Short-Form Social 01','social'],
@@ -783,6 +785,7 @@ const VIDEO=[
  ['crZA4yiXlo0','Short-Form Social 02','social'],['N7ip5V8u7i8','Short-Form Social 03','social'],
  ['GPaZopc920o','AI Drama 01','drama'],['TS23qmLUum4','AI Drama 02','drama'],['4qGU2L93W98','AI Drama 03','drama'],
  ['J5fRdQfMi3M','Food Reel 01','food'],['608wuu-m2G8','Food Reel 02','food'],['LVA6nAxyLfE','Food Reel 03','food'],
+ ['xQ7rzaNL_Co','YouTube Video 01','youtube'],
 ].map(([id,t,c])=>({id,t,c}));
 const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const embed=(id,preview)=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`+(preview?`&mute=1&controls=0&loop=1&playlist=${id}&disablekb=1&iv_load_policy=3&cc_load_policy=0`:'');
@@ -834,7 +837,7 @@ webGallery.addEventListener('click',e=>{const a=e.target.closest('.art');if(a)op
 /* ---------- Video grid with hover previews ---------- */
 const vg=$('#vgrid');
 const play='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
-vg.innerHTML=VIDEO.map((v,i)=>`<button class="vc" data-i="${i}" data-c="${v.c}" style="view-transition-name:v${i}" aria-label="Play ${esc(v.t)}">
+vg.innerHTML=VIDEO.map((v,i)=>`<button class="vc${v.c==='youtube'?' wide':''}" data-i="${i}" data-c="${v.c}" style="view-transition-name:v${i}" aria-label="Play ${esc(v.t)}">
   <img src="${thumb(v.id)}" alt="" loading="lazy" decoding="async" width="480" height="360">
   <span class="badge">Preview · muted</span><span class="pl">${play}</span>
   </button>`).join('');
@@ -856,7 +859,7 @@ const lb=$('#lb'),lbS=$('#lbS');let mode='g',cur=0,lastFocus;
 function render(){
   if(mode==='g'||mode==='w'){const list=mode==='w'?webList:gList;const d=(mode==='w'?WEB:DESIGN)[cur];lbS.innerHTML=`<img src="${wfit(d.f,1600)}" alt="${esc(d.t)}">`;$('#lbT').textContent=d.t;$('#lbC').textContent=mode==='w'?'Web development':GCAT[d.c];
     $('#lbF').textContent=`${list.indexOf(cur)+1} of ${list.length} · Use arrow keys to browse`;}
-  else{const v=VIDEO[cur];lbS.innerHTML=`<div class="vbox"><iframe src="${embed(v.id,false)}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  else{const v=VIDEO[cur];lbS.innerHTML=`<div class="vbox${v.c==='youtube'?' wide':''}"><iframe src="${embed(v.id,false)}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
     $('#lbT').textContent='';$('#lbC').textContent='';
     $('#lbF').innerHTML=`${vList.indexOf(cur)+1} of ${vList.length} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Open on YouTube</a>`;}
 }
